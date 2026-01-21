@@ -6,7 +6,7 @@ library(ggplot2)
 library(scales)
 
 # 1. Wczytanie danych
-stores_clean <- read_csv("data/all_chains_clean.csv") %>%
+stores_clean <- read_csv("data/sklepy_czyste.csv") %>%
   mutate(city_clean = str_trim(city))
 
 cities_master <- read_csv("data/miasta_master.csv") %>%
@@ -15,9 +15,7 @@ cities_master <- read_csv("data/miasta_master.csv") %>%
     density = as.numeric(density)  # gęstość zaludnienia
   )
 
-# -----------------------------
 # 2. Agregacja liczby sklepów
-# -----------------------------
 shops_city_brand <- stores_clean %>%
   count(city_clean, brand, name = "shop_count")
 
@@ -95,6 +93,7 @@ ggplot(shops_long, aes(x = density, y = shop_count, color = brand)) +
   geom_point(alpha = 0.6) +
   geom_smooth(method = "loess", se = FALSE) +
   scale_x_log10() +
+  coord_cartesian(ylim = c(0, 140)) +
   labs(
     x = "Gęstość zaludnienia (osób/km², logarytm)",
     y = "Liczba sklepów",
@@ -113,13 +112,3 @@ ggplot(shops_long, aes(x = density_bin, y = shop_count, fill = brand)) +
   ) +
   theme(axis.text.x = element_text(angle = 45, hjust = 1))
 
-# 9. Heatmap dla Top 100 miast
-ggplot(top_100_long, aes(x = brand, y = reorder(city_clean, density_for_order), fill = shop_count)) +
-  geom_tile() +
-  labs(
-    x = "Marka",
-    y = "Miasto",
-    fill = "Liczba sklepów",
-    title = "Top 100 miast: rozmieszczenie marek względem gęstości zaludnienia"
-  ) +
-  theme_minimal()

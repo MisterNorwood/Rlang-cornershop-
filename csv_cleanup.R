@@ -14,7 +14,7 @@ stores_clean <- stores %>%
   filter(!is.na(city)) %>%
   select(osm_id = `@id`, brand, city)
 
-write_csv(stores_clean, "data/all_chains_clean.csv")
+write_csv(stores_clean, "data/sklepy_czyste.csv")
 
 
 teryt <- read_delim(
